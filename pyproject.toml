@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recap-v2-solver"
+version = "1.0.0"
+description = "Standalone reCAPTCHA v2 audio-challenge solver"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0",
+    "selenium>=4.15.0",
+    "SpeechRecognition>=3.10.0",
+    "undetected-chromedriver>=3.5.5",
+    "imageio-ffmpeg>=0.4.9",
+]
+
+[project.scripts]
+recap-v2-solver = "recap_v2_solver.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["recap_v2_solver*"]
